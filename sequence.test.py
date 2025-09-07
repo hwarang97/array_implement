@@ -1,10 +1,10 @@
 import unittest
-from sequence import Sequence
+from array_sequence import Array_Sequence
 
-class SequenceTestCase(unittest.TestCase):
+class ArraySequenceTestCase(unittest.TestCase):
 
     def setUp(self):
-        self.A = Sequence()
+        self.A = Array_Sequence()
         self.A.build([1,2,3,4,5])
 
     def test_build(self):
