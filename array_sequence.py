@@ -1,4 +1,4 @@
-class Sequence():
+class Array_Sequence():
     def __init__(self):
         self.array = []
         self.size = 0 
