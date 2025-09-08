@@ -1,6 +1,7 @@
 import unittest
 from array_sequence import Array_Sequence
 from linked_list_sequence import Linked_List_Sequence
+from dynamic_array_sequence import DynamicArraySequence
 
 class ArraySequenceTestCase(unittest.TestCase):
 
@@ -152,6 +153,43 @@ class LinkedListSequenceTestCase(unittest.TestCase):
         for idx, x in enumerate(self.A):
             self.assertEqual(A[idx], x)
         self.assertEqual(4, len(self.A))
+
+class DynamicArraySequenceTestCase(unittest.TestCase):
+    def setUp(self):
+        self.A = DynamicArraySequence()
+        self.A.build([1,2,3,4,5])
+    
+    def test_build(self):
+        self.assertEqual(len(self.A), 5)
+        self.assertEqual(self.A.array, [1,2,3,4,5,None,None,None])
+        
+    def test_insert_at(self):
+        self.A.insert_at(0, 100)
+        self.assertEqual(self.A.array, [100,1,2,3,4,5,None,None])
+
+        self.A.insert_at(3, 101)
+        self.assertEqual(self.A.array, [100,1,2,101,3,4,5,None])
+
+        self.A.insert_at(len(self.A), 102)
+        self.assertEqual(self.A.array, [100,1,2,101,3,4,5,102,None,None,None,None,None,None,None,None])
+
+    def test_insert_first(self):
+        self.A.insert_first(100)
+        self.assertEqual(self.A.array, [100,1,2,3,4,5,None,None])
+
+    def test_insert_last(self):
+        self.A.insert_last(100)
+        self.assertEqual(self.A.array, [1,2,3,4,5,100,None,None])
+
+    def test_delete_first(self):
+        self.A.delete_first()
+        self.assertEqual(self.A.array, [2,3,4,5,None,None,None,None])
+
+    def test_resize(self):
+        # allocation is half as large
+        for _ in range(3):
+            self.A.delete_first()
+        self.assertEqual(self.A.array, [4,5,None,None])
 
 if __name__ == '__main__':
     unittest.main()
